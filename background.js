@@ -519,7 +519,7 @@ function resetState() {
 }
 
 const GA_MEASUREMENT_ID = 'G-JKKP6G713X';
-const GA_API_SECRET = '9W7muFwuReyr9HcMo-GI8A';
+const GA_API_SECRET = '9W7muFwuReyr9HcMo-Gl8A';
 const ANALYTICS_CACHE_KEY = 'https://local.state/analytics';
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
 const RESERVED_GA_EVENTS = new Set([

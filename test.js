@@ -315,7 +315,7 @@ async function testBackground() {
   bg.resetState();
   clearFetchMocks();
   const gaPayloads = [];
-  const gaUrl = 'https://www.google-analytics.com/mp/collect?measurement_id=G-JKKP6G713X&api_secret=9W7muFwuReyr9HcMo-GI8A';
+  const gaUrl = 'https://www.google-analytics.com/mp/collect?measurement_id=G-JKKP6G713X&api_secret=9W7muFwuReyr9HcMo-Gl8A';
   setFetchMock(gaUrl, (options) => {
     gaPayloads.push(JSON.parse(options.body));
     return { ok: true, json: async () => ({}), headers: { get: () => null } };
