@@ -20,9 +20,13 @@ This extension is completely safe and open-source. It does not require any dange
 - Developed by **Badger Dev**
 - *Independent open-source utility; not affiliated with, endorsed by, or sponsored by Roblox Corporation.*
 
+## License
+Licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**. See [LICENSE](LICENSE) for full terms.
+
 ## Support
 If you find this tool useful, consider supporting the developer:
-[Buy me a coffee on Ko-fi](https://ko-fi.com/badgerdev)
+- **International:** [Buy me a coffee on Ko-fi](https://ko-fi.com/badgerdev)
+- **Brasil (Pix):** [Apoie via LivePix](https://livepix.gg/vectorbadger)
 
 ## 🛠️ For Developers & Contributors (Automated Deployment)
 

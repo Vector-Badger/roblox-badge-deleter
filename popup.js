@@ -16,6 +16,40 @@ const deletionProgressBar = document.getElementById('deletionProgressBar');
 const deletionCountText = document.getElementById('deletionCountText');
 const deletionFailedText = document.getElementById('deletionFailedText');
 const feedbackLink = document.getElementById('feedbackLink');
+const postDeleteSupport = document.getElementById('postDeleteSupport');
+const postDeleteSupportBtn = document.getElementById('postDeleteSupportBtn');
+const postDeleteSupportText = document.getElementById('postDeleteSupportText');
+const kofiIcon = document.getElementById('kofiIcon');
+const pixIcon = document.getElementById('pixIcon');
+
+function getSupportConfig() {
+  const uiLang = (typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function'
+    ? chrome.i18n.getUILanguage()
+    : '').toLowerCase().replace('_', '-');
+  if (uiLang.startsWith('pt-br')) {
+    return { url: 'https://livepix.gg/vectorbadger', label: 'Apoiar via Pix', isPix: true };
+  }
+  return { url: 'https://ko-fi.com/badgerdev', label: 'Buy me a Ko-fi', isPix: false };
+}
+
+function hidePostDeleteSupport() {
+  if (postDeleteSupport) postDeleteSupport.style.display = 'none';
+}
+
+function applySupportButtonConfig() {
+  const support = getSupportConfig();
+  const donateLink = document.getElementById('donateLink');
+  if (donateLink) donateLink.href = support.url;
+  if (postDeleteSupportBtn) {
+    postDeleteSupportBtn.href = support.url;
+    if (postDeleteSupportBtn.classList) {
+      postDeleteSupportBtn.classList.toggle('pix', support.isPix);
+    }
+  }
+  if (postDeleteSupportText) postDeleteSupportText.textContent = support.label;
+  if (kofiIcon) kofiIcon.style.display = support.isPix ? 'none' : 'inline-block';
+  if (pixIcon) pixIcon.style.display = support.isPix ? 'inline-block' : 'none';
+}
 function localizeUI() {
   if (typeof chrome === 'undefined' || !chrome.i18n || !chrome.i18n.getMessage) return;
   try {
@@ -31,6 +65,7 @@ function localizeUI() {
       const msg = chrome.i18n.getMessage(el.getAttribute('data-i18n-title'));
       if (msg) el.title = msg;
     });
+    applySupportButtonConfig();
   } catch (e) {}
 }
 
@@ -133,6 +168,7 @@ function renderBadgeList() {
 }
 
 loadBtn.addEventListener('click', () => {
+  hidePostDeleteSupport();
   setStatus('Loading inventory... this may take a moment.');
   loadBtn.disabled = true;
 
@@ -247,12 +283,19 @@ function renderCompletionStatus(deleted, failed, lastError, zeroDeleteFallback) 
   if (stepDeleting) stepDeleting.style.display = 'none';
   if (stepLoad) stepLoad.style.display = 'flex';
   if (deleted === 0 && failed > 0) {
+    hidePostDeleteSupport();
     setStatus(`Deletion failed (${failed} failed). Error: ${lastError || zeroDeleteFallback}`, '#F68802');
     return;
   }
   const finishedHeader = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('finishedDeletingBadges')) || '✓ FINISHED DELETING BADGES ✓';
   const errorDetail = (failed > 0 && lastError) ? `\n(${lastError})` : '';
   setStatus(`${finishedHeader}\n${deleted} deleted, ${failed} failed. (Refresh Roblox page to see changes!)${errorDetail}`, '#00B06F');
+  if (postDeleteSupport && deleted > 0 && failed === 0) {
+    applySupportButtonConfig();
+    postDeleteSupport.style.display = 'block';
+  } else {
+    hidePostDeleteSupport();
+  }
 }
 
 function pollDeletionStatus() {
@@ -260,6 +303,7 @@ function pollDeletionStatus() {
   chrome.runtime.sendMessage({ action: 'get_deletion_status' }, (st) => {
     if (chrome.runtime.lastError || !st) return;
     if (st.isRunning || st.active) {
+      hidePostDeleteSupport();
       if (stepLoad) stepLoad.style.display = 'none';
       if (stepFilter) stepFilter.style.display = 'none';
       if (stepConfirm) stepConfirm.style.display = 'none';
@@ -313,6 +357,7 @@ confirmDeleteBtn.addEventListener('click', () => {
   });
 
   badgeListContainer.innerHTML = '';
+  hidePostDeleteSupport();
   stepConfirm.style.display = 'none';
   if (stepDeleting) stepDeleting.style.display = 'flex';
   if (deletionProgressBar) deletionProgressBar.style.width = '0%';

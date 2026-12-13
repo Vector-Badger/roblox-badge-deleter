@@ -185,6 +185,47 @@ button.secondary:hover:not(:disabled) {
   background-color: #656668;
 }
 
+.support-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  text-decoration: none;
+  color: #FFFFFF;
+  background-color: #29ABE0;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.support-btn:hover {
+  background-color: #1E96C8;
+}
+
+.support-btn:active {
+  transform: scale(0.98);
+}
+
+.support-btn.pix {
+  background-color: #32BCAD;
+}
+
+.support-btn.pix:hover {
+  background-color: #29A396;
+}
+
+.support-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .button-group {
   display: flex;
   gap: 8px;
