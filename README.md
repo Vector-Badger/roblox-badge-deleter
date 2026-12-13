@@ -12,10 +12,13 @@ An elegant, open-source instrument to effortlessly mass-delete unwanted Roblox b
 This extension is completely safe and open-source. It does not require any dangerous permissions, and it does not access or read your `.ROBLOSECURITY` cookie. All API calls are made securely through your active browser session.
 
 ## Installation
-Available on the Chrome Web Store and Firefox Add-ons.
+- [Chrome Web Store](https://chromewebstore.google.com/detail/ocmhclefhgfijgcccoojbjhbnchinfgf)
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/roblox-badger-deleter/)
+- [Project Website & Privacy Policy](https://vector-badger.github.io/roblox-badge-deleter/)
 
 ## Credits
 - Developed by **Badger Dev**
+- *Independent open-source utility; not affiliated with, endorsed by, or sponsored by Roblox Corporation.*
 
 ## Support
 If you find this tool useful, consider supporting the developer:
